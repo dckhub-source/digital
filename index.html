@@ -1,329 +1,677 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Mr Deck Business | Formation Chariow & Produits Digitaux</title>
-  <meta name="description" content="Apprends à créer ta boutique Chariow, choisir des produits digitaux, construire une page de vente et développer tes ventes avec Mr Deck Business.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Mr Deck Business — Génère +1.000.000 FCFA sur Chariow</title>
+  <meta name="description" content="Formation complète Chariow + 100 produits digitaux prêts + TikTok Ads + Scaling + Suivi. Offre spéciale 6.900 FCFA." />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['DM Sans','sans-serif'], display: ['Manrope','sans-serif'] },
-        colors: { brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',500:'#2878f0',600:'#1765dc',700:'#1552b8',800:'#163f83',900:'#102b55' } },
-        boxShadow: { soft:'0 18px 55px rgba(15, 45, 90, .09)', blue:'0 12px 30px rgba(23,101,220,.22)' }
-      }}
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
     }
   </script>
+
   <style>
-    html { scroll-behavior:smooth; }
-    body { color:#17243b; background:#fff; }
-    .hero-bg { background: radial-gradient(circle at 85% 10%, rgba(59,130,246,.13), transparent 30%), radial-gradient(circle at 5% 80%, rgba(37,99,235,.08), transparent 28%), linear-gradient(180deg,#f8fbff 0%,#fff 100%); }
-    .blue-gradient { background:linear-gradient(135deg,#1765dc 0%,#123f91 100%); }
-    .text-gradient { background:linear-gradient(90deg,#1765dc,#3995ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s ease,transform .55s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    .faq-body { max-height:0; overflow:hidden; transition:max-height .3s ease; }
-    .faq-item.open .faq-body { max-height:220px; }
-    .faq-item.open .faq-icon { transform:rotate(45deg); }
-    .proof-slider { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-    .proof-slider::-webkit-scrollbar { display:none; }
-    .proof-slide { scroll-snap-align:center; flex:0 0 auto; }
-    .btn-primary { transition:transform .2s ease,box-shadow .2s ease; }
-    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 16px 32px rgba(23,101,220,.28); }
+    html, body {
+      background-color: #030D09;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Lumière d'ambiance émeraude chic */
+    .ambient-hero {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 120, 74, 0.38) 0%, rgba(3, 13, 9, 0) 48%),
+        radial-gradient(circle at 88% 10%, rgba(12, 92, 58, 0.22) 0%, rgba(3, 13, 9, 0) 42%),
+        linear-gradient(180deg, #041911 0%, #030D09 100%);
+    }
+
+    .ambient-card {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(18, 122, 76, 0.32) 0%, rgba(6, 20, 14, 0.92) 55%),
+        #05120C;
+      border: 1px solid rgba(250, 204, 21, 0.24);
+    }
+
+    /* Cartes fines chic avec bordure dorée subtile */
+    .chic-card {
+      background: linear-gradient(180deg, rgba(16, 36, 28, 0.72) 0%, rgba(7, 18, 14, 0.88) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.20);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .chic-card:hover {
+      border-color: rgba(252, 238, 33, 0.45);
+    }
+
+    /* Effet Shimmer (Reflet lumineux qui balaye le bouton) + Halo */
+    .btn-chic {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFF033 0%, #F5DC0A 100%);
+      color: #03120B;
+      box-shadow: 0 0 38px rgba(252, 238, 33, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-chic::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.78) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: shineSweep 3.2s infinite ease-in-out;
+    }
+    .btn-chic:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 54px rgba(252, 238, 33, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .btn-chic:active {
+      transform: scale(0.98);
+    }
+    @keyframes shineSweep {
+      0% { left: -120%; }
+      45% { left: 160%; }
+      100% { left: 160%; }
+    }
+
+    /* Badges carrés jaunes lumineux */
+    .num-badge {
+      background: linear-gradient(145deg, #FFF033 0%, #F5B800 100%);
+      color: #03120B;
+      box-shadow: 0 0 22px rgba(252, 238, 33, 0.4);
+    }
+
+    /* Slider Pro */
+    .pro-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .pro-slider::-webkit-scrollbar {
+      display: none;
+    }
+    .pro-slide {
+      scroll-snap-align: center;
+      flex: 0 0 auto;
+    }
+
+    /* FAQ Accordéon */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-body {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    /* Apparition douce au scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
-<body class="antialiased pb-24">
-  <!-- Barre supérieure -->
-  <div class="bg-brand-900 text-white text-center text-xs sm:text-sm font-semibold px-4 py-2.5">
-    FIN DE L’OFFRE DANS <span id="top-countdown" class="inline-block font-extrabold text-blue-200 tabular-nums">23:59:59</span>
-    <span class="mx-2 text-blue-300">•</span> FORMATION CHARIOW À 6 900 FCFA
+<body class="antialiased selection:bg-[#FCEE21] selection:text-[#030D09] pb-28">
+
+  <!-- TOP BAR JAUNE FINE -->
+  <div class="bg-[#FCEE21] text-[#030D09] text-[11px] sm:text-xs font-extrabold py-2 px-3 text-center tracking-wide">
+    Formation Complète Chariow · 6.900 FCFA au lieu de <span class="line-through opacity-70">299.000 FCFA</span> · Accès immédiat
   </div>
 
-  <!-- A — ATTENTION -->
-  <header class="hero-bg px-4 pt-7 pb-16 sm:pt-12 sm:pb-24">
-    <nav class="max-w-6xl mx-auto flex items-center justify-between mb-12 sm:mb-16">
-      <a href="#" class="font-display font-extrabold text-xl tracking-tight text-brand-900">MR DECK<span class="text-brand-600">.</span></a>
-      <a href="#offre" class="hidden sm:inline-flex rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-bold text-brand-700 hover:bg-brand-50">Voir la formation</a>
-      <span class="sm:hidden text-xs font-bold text-brand-700">FORMATION EN LIGNE</span>
-    </nav>
+  <!-- HERO ULTRA-ÉPURÉ -->
+  <section class="ambient-hero pt-8 pb-12 sm:pt-14 sm:pb-16 px-4">
+    <div class="max-w-3xl mx-auto text-center">
 
-    <div class="max-w-5xl mx-auto grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-center">
-      <div class="text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 rounded-full bg-blue-100 text-brand-700 px-4 py-2 text-xs sm:text-sm font-bold mb-5">
-          <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-          LA MÉTHODE POUR DÉMARRER SUR CHARIOW
+      <!-- Pilule Live -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] sm:text-xs font-medium text-slate-200 mb-5">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        <span>Méthode Chariow · +200 élèves rentables</span>
+      </div>
+
+      <!-- Gros Titre Impact Court -->
+      <h1 class="font-display text-[26px] leading-[1.12] sm:text-5xl font-extrabold uppercase tracking-tight text-white mb-6">
+        DÉCOUVRE COMMENT GÉNÉRER PLUS DE
+        <span class="relative inline-block text-[#FCEE21] px-1">
+          1.000.000 FCFA
+          <svg class="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 sm:h-3 text-[#FCEE21]" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none">
+            <path d="M3 10.5C70 3.5 185 2.5 257 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        GRÂCE AUX PRODUITS DIGITAUX SUR CHARIOW
+      </h1>
+
+      <!-- 3 Pilules Check Responsive -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3.5 max-w-xl mx-auto mb-7">
+        <div class="chic-card rounded-xl px-2 sm:px-3.5 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-center sm:text-left">
+          <span class="w-5 h-5 rounded-full bg-[#FCEE21] text-[#030D09] flex items-center justify-center font-extrabold text-[11px] shrink-0">✓</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-white leading-tight">100 produits prêts</span>
         </div>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] leading-[1.08] font-extrabold tracking-tight text-slate-950">
-          Tu veux vendre des produits digitaux <span class="text-gradient">sur Internet&nbsp;?</span>
-        </h1>
-        <p class="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 max-w-2xl mx-auto lg:mx-0">
-          Apprends à mettre en place ta boutique Chariow, choisir des produits à proposer, créer une page de vente et attirer tes premiers clients grâce à une méthode expliquée étape par étape.
-        </p>
-        <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-          <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener" class="btn-primary blue-gradient inline-flex items-center justify-center gap-3 rounded-xl px-7 py-4 text-white font-extrabold shadow-blue">
-            ACCÉDER À LA FORMATION <span aria-hidden="true">→</span>
-          </a>
-          <a href="#programme" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-7 py-4 font-bold text-slate-700 hover:bg-slate-50">Découvrir le programme</a>
+        <div class="chic-card rounded-xl px-2 sm:px-3.5 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-center sm:text-left">
+          <span class="w-5 h-5 rounded-full bg-[#FCEE21] text-[#030D09] flex items-center justify-center font-extrabold text-[11px] shrink-0">✓</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-white leading-tight">Sans gros capital</span>
         </div>
-        <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500">
-          <span>✓ Paiement Mobile Money ou carte</span>
-          <span>✓ Accès après validation du paiement</span>
-          <span>✓ 4 bonus inclus</span>
+        <div class="chic-card rounded-xl px-2 sm:px-3.5 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-center sm:text-left">
+          <span class="w-5 h-5 rounded-full bg-[#FCEE21] text-[#030D09] flex items-center justify-center font-extrabold text-[11px] shrink-0">✓</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-white leading-tight">Depuis ton téléphone</span>
         </div>
       </div>
 
-      <div class="relative max-w-lg mx-auto w-full">
-        <div class="absolute -inset-4 rounded-[2rem] bg-blue-200/50 blur-2xl"></div>
-        <div class="relative rounded-[1.7rem] bg-white border border-blue-100 p-3 shadow-soft">
-          <div class="rounded-2xl blue-gradient p-6 sm:p-8 text-white">
-            <div class="text-xs uppercase tracking-[.2em] text-blue-100 font-bold">Ton point de départ</div>
-            <div class="font-display text-3xl sm:text-4xl font-extrabold mt-3">Une activité digitale, structurée.</div>
-            <p class="text-blue-100 text-sm mt-3 leading-relaxed">De la mise en place de ta boutique à la promotion de tes offres : avance avec un plan clair.</p>
-            <div class="mt-7 space-y-3">
-              <div class="flex items-center gap-3 rounded-xl bg-white/10 p-3"><span class="w-8 h-8 rounded-lg bg-white text-brand-700 flex items-center justify-center font-black">1</span><span class="font-semibold text-sm">Créer ta boutique Chariow</span></div>
-              <div class="flex items-center gap-3 rounded-xl bg-white/10 p-3"><span class="w-8 h-8 rounded-lg bg-white text-brand-700 flex items-center justify-center font-black">2</span><span class="font-semibold text-sm">Préparer ton produit et ton offre</span></div>
-              <div class="flex items-center gap-3 rounded-xl bg-white/10 p-3"><span class="w-8 h-8 rounded-lg bg-white text-brand-700 flex items-center justify-center font-black">3</span><span class="font-semibold text-sm">Attirer des prospects et vendre</span></div>
+      <!-- Bouton Jaune Effet Shine -->
+      <div class="max-w-md mx-auto">
+        <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener"
+           class="btn-chic w-full py-4 sm:py-5 px-5 rounded-2xl font-display font-extrabold text-[15px] sm:text-lg uppercase tracking-wide flex items-center justify-center gap-2">
+          <span>PROFITER DE L'OFFRE — 6.900 FCFA</span>
+          <span class="text-lg">→</span>
+        </a>
+        <p class="mt-3 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+          <span>🔒</span>
+          <span>Mobile Money & Carte · Accès immédiat + 4 Bonus offerts</span>
+        </p>
+      </div>
+
+      <!-- TITRE MODULES -->
+      <div class="mt-12 sm:mt-14 mb-5">
+        <p class="text-[#FCEE21] text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.22em]">
+          CE QUE TU VAS MAÎTRISER DÈS AUJOURD'HUI
+        </p>
+      </div>
+
+      <!-- CARTES MODULES COMPACTES AVEC BADGES JAUNES LUMINEUX -->
+      <div class="space-y-3 text-left max-w-2xl mx-auto">
+        <!-- 1 -->
+        <div class="chic-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 reveal">
+          <div class="num-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg shrink-0">1</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FCEE21]">Module 01 · Boutique Chariow</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">20.000 F</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base leading-snug">Boutique pro + paiements Mobile Money 24h/24</h3>
+            <p class="text-slate-400 text-xs mt-0.5">Livraison automatique même quand tu dors.</p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="chic-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 reveal">
+          <div class="num-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FCEE21]">Module 02 · Produits Prêts</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">25.000 F</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base leading-snug">Créer un produit pro + 100 produits déjà prêts</h3>
+            <p class="text-slate-400 text-xs mt-0.5">Pioche un produit validé et lance-le dès ce soir.</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="chic-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 reveal">
+          <div class="num-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FCEE21]">Module 03 · Page & Relance Auto</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">45.000 F</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base leading-snug">Page produit haute conversion + Relance auto</h3>
+            <p class="text-slate-400 text-xs mt-0.5">Transforme les curieux en acheteurs et récupère les indécis.</p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="chic-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 reveal">
+          <div class="num-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FCEE21]">Module 04 · Facebook & TikTok Ads</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">55.000 F</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base leading-snug">Facebook Ads + TikTok Ads + Méthode 0 FCFA viral</h3>
+            <p class="text-slate-400 text-xs mt-0.5">Clients gratuits en viral ou ventes à ~85 FCFA en pub.</p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="chic-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 reveal">
+          <div class="num-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Module 05 · Scaling +1M / Mois</span>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">35.000 F</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base leading-snug">Scaling : Explosions des ventes & Suivi WhatsApp</h3>
+            <p class="text-slate-400 text-xs mt-0.5">Multiplie ton chiffre sans casser ton ROAS, avec accompagnement réel.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STYLE CARRÉ AVEC LES INFOS DU ROND EN BLANC DESSUS -->
+      <div class="mt-7 flex justify-center reveal">
+        <a href="#preuves"
+           class="chic-card rounded-xl p-4 sm:p-5 border border-white/25 hover:border-[#FCEE21] transition max-w-md w-full flex flex-col items-center text-center gap-3.5 shadow-2xl">
+          <!-- 4 Miniatures Carrées (style carré) -->
+          <div class="grid grid-cols-4 gap-2 w-full max-w-[240px]">
+            <div class="aspect-square rounded-lg overflow-hidden border-2 border-white bg-white shadow-md">
+              <img src="images/eleve-gislain.jpg" alt="Preuve 1" class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="aspect-square rounded-lg overflow-hidden border-2 border-white bg-white shadow-md">
+              <img src="images/eleve-mois.jpg" alt="Preuve 2" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="aspect-square rounded-lg overflow-hidden border-2 border-white bg-white shadow-md">
+              <img src="images/eleve-souleymane.jpg" alt="Preuve 3" class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="aspect-square rounded-lg overflow-hidden border-2 border-white bg-white shadow-md">
+              <img src="images/eleve-200k.jpg" alt="Preuve 4" class="w-full h-full object-cover object-top" />
             </div>
           </div>
-          <div class="flex items-center justify-between gap-3 px-3 py-4 sm:px-5">
-            <div><div class="text-xs text-slate-500">Prix de la formation</div><div class="font-display text-2xl font-extrabold text-slate-900">6 900 FCFA</div></div>
-            <div class="text-right text-xs text-slate-500">Formation en ligne<br><strong class="text-brand-700">4 bonus inclus</strong></div>
+
+          <!-- Infos en blanc dessus -->
+          <div class="text-xs sm:text-sm leading-snug text-white font-semibold">
+            <span class="text-white font-extrabold">+7.850.000 FCFA</span>
+            <span class="text-white"> de ventes réelles d'élèves accompagnés par Mr Deck</span>
+            <span class="block mt-1.5 text-white underline font-bold text-[11px] uppercase tracking-wider">
+              Voir les preuves →
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER PRO DES RÉSULTATS RÉELS -->
+  <section id="preuves" class="py-12 sm:py-16 px-4 bg-[#041A12] border-y border-white/5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8 reveal">
+        <span class="text-[#FCEE21] text-[11px] font-extrabold uppercase tracking-[0.22em]">Des résultats réels</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-2">
+          Ce qu'ont vendu des élèves accompagnés :
+          <span class="relative inline-block text-[#FCEE21] px-1">
+            +7.850.000 FCFA
+            <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#FCEE21]" viewBox="0 0 240 12" fill="none" preserveAspectRatio="none">
+              <path d="M2 9C70 3 165 2 238 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="text-slate-400 text-xs mt-2.5">Glisse les slides → ou clique sur une capture pour zoomer</p>
+      </div>
+
+      <!-- CONTENEUR SLIDER PRO -->
+      <div class="relative">
+        <button onclick="slideProofs(-1)" aria-label="Précédent"
+                class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#030D09]/90 border border-[#FCEE21]/40 text-[#FCEE21] items-center justify-center hover:bg-[#FCEE21] hover:text-[#030D09] transition shadow-xl">
+          ‹
+        </button>
+
+        <div id="proof-slider" class="pro-slider gap-3.5 sm:gap-5 pb-4 px-1">
+          <!-- Slide 1 -->
+          <div onclick="openLightbox('images/eleve-gislain.jpg', 'Houetchenou Gislain — 4.492.318 FCFA de ventes sur Chariow')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-100 h-64 sm:h-72">
+              <img src="images/eleve-gislain.jpg" alt="Gislain 4.492.318 FCFA" class="w-full h-full object-cover object-top" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">Gislain · 4.492.318 FCFA</p>
+          </div>
+
+          <!-- Slide 2 -->
+          <div onclick="openLightbox('images/eleve-mois.jpg', '2.675.331 FCFA en 1 mois avec 1 seul produit à 3.999 FCFA')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-900 h-64 sm:h-72">
+              <img src="images/eleve-mois.jpg" alt="2.675.331 FCFA en 1 mois" class="w-full h-full object-cover object-center" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">1 Produit · 2.675.331 FCFA / mois</p>
+          </div>
+
+          <!-- Slide 3 -->
+          <div onclick="openLightbox('images/eleve-souleymane.jpg', 'Souleymane — 480.629 FCFA et 489 clients sur Chariow')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-100 h-64 sm:h-72">
+              <img src="images/eleve-souleymane.jpg" alt="Souleymane 480.629 FCFA" class="w-full h-full object-cover object-top" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">Souleymane · 480.629 FCFA</p>
+          </div>
+
+          <!-- Slide 4 -->
+          <div onclick="openLightbox('images/eleve-200k.jpg', 'Débutant sur WhatsApp — 202.300 FCFA (69.000 FCFA en 7 jours)')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-900 h-64 sm:h-72">
+              <img src="images/eleve-200k.jpg" alt="Débutant 202.300 FCFA" class="w-full h-full object-cover object-top" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">Débutant · 202.300 FCFA</p>
+          </div>
+
+          <!-- Slide 5 -->
+          <div onclick="openLightbox('images/ads-roas.jpg', 'Facebook Ads — 0,14 $US (~85 FCFA) par achat · ROAS 38,74')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-900 h-64 sm:h-72">
+              <img src="images/ads-roas.jpg" alt="ROAS 38,74" class="w-full h-full object-cover object-center" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">Pub Ads · ROAS 38,74 (0,14 $)</p>
+          </div>
+
+          <!-- Slide 6 -->
+          <div onclick="openLightbox('images/ads-campagnes.png', 'Campagnes rentables : 1,37 $US par achat sur site web')"
+               class="pro-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-2xl cursor-zoom-in">
+            <div class="rounded-xl overflow-hidden bg-slate-900 h-64 sm:h-72">
+              <img src="images/ads-campagnes.png" alt="Campagnes 1,37 USD" class="w-full h-full object-cover object-center" />
+            </div>
+            <p class="text-xs font-extrabold text-slate-900 text-center pt-2.5 pb-1">Scaling · 1,37 $ / Achat</p>
+          </div>
+        </div>
+
+        <button onclick="slideProofs(1)" aria-label="Suivant"
+                class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#030D09]/90 border border-[#FCEE21]/40 text-[#FCEE21] items-center justify-center hover:bg-[#FCEE21] hover:text-[#030D09] transition shadow-xl">
+          ›
+        </button>
+      </div>
+
+      <!-- Indicateurs + Boutons Mobile Slider -->
+      <div class="flex items-center justify-center gap-3 mt-3">
+        <button onclick="slideProofs(-1)" class="md:hidden w-8 h-8 rounded-full bg-white/10 text-[#FCEE21] font-bold flex items-center justify-center">‹</button>
+        <div id="slider-dots" class="flex items-center gap-1.5">
+          <span class="dot w-5 h-1.5 rounded-full bg-[#FCEE21] transition-all"></span>
+          <span class="dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
+          <span class="dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
+          <span class="dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
+          <span class="dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
+          <span class="dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all"></span>
+        </div>
+        <button onclick="slideProofs(1)" class="md:hidden w-8 h-8 rounded-full bg-white/10 text-[#FCEE21] font-bold flex items-center justify-center">›</button>
+      </div>
+
+      <!-- 4 BONUS COMPACTS EN GRILLE CHIC -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 reveal">
+        <div class="chic-card rounded-2xl p-3.5 text-center">
+          <span class="text-[10px] font-extrabold uppercase text-[#FCEE21] block">Bonus 1 · 29.000 F</span>
+          <p class="font-display font-bold text-white text-xs sm:text-sm mt-1">100 Produits Validés</p>
+        </div>
+        <div class="chic-card rounded-2xl p-3.5 text-center">
+          <span class="text-[10px] font-extrabold uppercase text-[#FCEE21] block">Bonus 2 · 15.000 F</span>
+          <p class="font-display font-bold text-white text-xs sm:text-sm mt-1">Vendre à 0 F (Viral)</p>
+        </div>
+        <div class="chic-card rounded-2xl p-3.5 text-center">
+          <span class="text-[10px] font-extrabold uppercase text-[#FCEE21] block">Bonus 3 · 25.000 F</span>
+          <p class="font-display font-bold text-white text-xs sm:text-sm mt-1">Formation TikTok Ads</p>
+        </div>
+        <div class="chic-card rounded-2xl p-3.5 text-center border-emerald-400/40">
+          <span class="text-[10px] font-extrabold uppercase text-emerald-400 block">Bonus 4 · 50.000 F</span>
+          <p class="font-display font-bold text-white text-xs sm:text-sm mt-1">Suivi WhatsApp Réel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TON FORMATEUR : QUI EST MR DECK ? -->
+  <section class="py-12 sm:py-16 px-4">
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="chic-card rounded-3xl p-5 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-40 h-44 sm:w-48 sm:h-52 rounded-2xl overflow-hidden border border-[#FCEE21]/50 bg-gradient-to-b from-[#0A2E1F] to-[#030D09] shrink-0 shadow-2xl">
+          <img src="images/mr-deck.png" alt="Mr Deck Business" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="text-center sm:text-left">
+          <span class="text-[#FCEE21] text-[11px] font-extrabold uppercase tracking-[0.2em]">Ton formateur</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-3">Qui est Mr Deck ?</h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200 text-left">
+            <li>✓ Spécialiste Produits Digitaux, Chariow, Facebook & TikTok Ads.</li>
+            <li>✓ <strong class="text-white">+200 personnes accompagnées</strong> aujourd'hui rentables (jusqu'à +4.490.000 FCFA).</li>
+            <li>✓ Suivi réel sur <strong class="text-[#FCEE21]">WhatsApp & Email</strong> pour ne jamais rester bloqué.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE OFFRE CHIC + COMPTEUR 4 BOÎTES -->
+  <section class="py-8 sm:py-12 px-4">
+    <div class="max-w-xl mx-auto reveal">
+      <div class="ambient-card rounded-3xl p-6 sm:p-9 text-center shadow-2xl">
+
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+          Débloque toute la formation + les 4 Bonus aujourd'hui
+        </h2>
+        <p class="text-slate-300 text-xs sm:text-sm mt-2">
+          7 Modules complets + 100 produits prêts + TikTok Ads + Scaling + Suivi WhatsApp.
+        </p>
+
+        <!-- Pilule Valeur -> Prix -->
+        <div class="inline-flex items-center gap-2 bg-white/[0.06] border border-white/10 rounded-full px-4 py-1.5 mt-5 text-xs font-bold">
+          <span class="text-slate-400 line-through">299.000 FCFA</span>
+          <span class="text-slate-500">→</span>
+          <span class="text-[#FCEE21] text-sm font-extrabold">6.900 FCFA aujourd'hui</span>
+        </div>
+
+        <!-- 4 BOÎTES CHRONO -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-xs mx-auto my-6">
+          <div class="bg-white/[0.07] border border-white/10 rounded-xl py-2.5 px-1">
+            <div id="cd-days" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-none">00</div>
+            <div class="text-[9px] font-extrabold text-[#FCEE21] uppercase tracking-wider mt-1">Jours</div>
+          </div>
+          <div class="bg-white/[0.07] border border-white/10 rounded-xl py-2.5 px-1">
+            <div id="cd-hours" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-none">00</div>
+            <div class="text-[9px] font-extrabold text-[#FCEE21] uppercase tracking-wider mt-1">Heures</div>
+          </div>
+          <div class="bg-white/[0.07] border border-white/10 rounded-xl py-2.5 px-1">
+            <div id="cd-mins" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-none">14</div>
+            <div class="text-[9px] font-extrabold text-[#FCEE21] uppercase tracking-wider mt-1">Min</div>
+          </div>
+          <div class="bg-white/[0.07] border border-white/10 rounded-xl py-2.5 px-1">
+            <div id="cd-secs" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-none">59</div>
+            <div class="text-[9px] font-extrabold text-[#FCEE21] uppercase tracking-wider mt-1">S</div>
+          </div>
+        </div>
+
+        <!-- Gros Prix + 1 phrase choc -->
+        <div class="font-display text-4xl sm:text-5xl font-extrabold text-[#FCEE21] mb-2">
+          6.900 FCFA
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-300 mb-6">
+          1 seule vente à 7.000 FCFA rembourse déjà 100 % de ta formation.
+        </p>
+
+        <!-- Bouton CTA Shine -->
+        <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener"
+           class="btn-chic w-full py-4 sm:py-5 px-5 rounded-2xl font-display font-extrabold text-base sm:text-xl uppercase tracking-wide flex items-center justify-center gap-2">
+          <span>J'ACCÈDE À L'OFFRE MAINTENANT</span>
+          <span>→</span>
+        </a>
+
+        <p class="mt-4 text-[11px] text-amber-200/90">
+          ⚠️ Après ton achat, vérifie immédiatement ton <strong>Mail</strong> et ton <strong>WhatsApp</strong> pour recevoir tes accès & bonus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI FAQ ULTRA-RAPIDE -->
+  <section class="py-10 px-4">
+    <div class="max-w-xl mx-auto">
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white text-center mb-5">
+        Questions Fréquentes
+      </h2>
+      <div class="space-y-2.5">
+        <div class="faq-item chic-card rounded-xl">
+          <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-white">
+            <span>Comment je reçois la formation après paiement ?</span>
+            <span class="faq-plus text-[#FCEE21] text-xl transition-transform">+</span>
+          </button>
+          <div class="faq-body px-4 pb-3.5 text-xs text-slate-300">
+            Accès immédiat par <strong>Email</strong> et sur <strong>WhatsApp</strong> juste après validation Mobile Money ou carte.
+          </div>
+        </div>
+
+        <div class="faq-item chic-card rounded-xl">
+          <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-white">
+            <span>Je pars de zéro et sans ordinateur, c'est possible ?</span>
+            <span class="faq-plus text-[#FCEE21] text-xl transition-transform">+</span>
+          </button>
+          <div class="faq-body px-4 pb-3.5 text-xs text-slate-300">
+            Oui à 100 %. Tout est faisable depuis un simple smartphone, avec 100 produits prêts et notre suivi WhatsApp.
+          </div>
+        </div>
+
+        <div class="faq-item chic-card rounded-xl">
+          <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-white">
+            <span>Je n'ai pas de budget pub, puis-je faire des ventes ?</span>
+            <span class="faq-plus text-[#FCEE21] text-xl transition-transform">+</span>
+          </button>
+          <div class="faq-body px-4 pb-3.5 text-xs text-slate-300">
+            Oui ! Le <strong>Bonus 2 (Méthode 0 FCFA par contenu viral)</strong> te permet de faire tes premières ventes gratuitement.
           </div>
         </div>
       </div>
     </div>
-  </header>
-
-  <!-- I — INTÉRÊT : PROBLÈME -->
-  <section class="px-4 py-16 sm:py-20">
-    <div class="max-w-4xl mx-auto text-center reveal">
-      <p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">Tu reconnais peut-être cette situation</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">Tu veux te lancer, mais tu ne sais pas vraiment <span class="text-gradient">par où commencer.</span></h2>
-      <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Tu vois des personnes vendre des formations, ebooks et autres produits digitaux. Mais entre le choix du produit, la boutique, la page de vente et la publicité, difficile de savoir quelle étape faire en premier.</p>
-    </div>
-    <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-4 mt-10">
-      <article class="reveal rounded-2xl border border-slate-200 p-6 bg-white shadow-sm"><div class="text-2xl">🤔</div><h3 class="font-display font-extrabold text-lg mt-3">Quel produit vendre ?</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Tu hésites entre plusieurs idées et tu ne sais pas comment évaluer leur potentiel.</p></article>
-      <article class="reveal rounded-2xl border border-slate-200 p-6 bg-white shadow-sm"><div class="text-2xl">🛒</div><h3 class="font-display font-extrabold text-lg mt-3">Comment encaisser ?</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Tu as besoin d'une boutique claire pour présenter ton offre et recevoir les paiements.</p></article>
-      <article class="reveal rounded-2xl border border-slate-200 p-6 bg-white shadow-sm"><div class="text-2xl">📣</div><h3 class="font-display font-extrabold text-lg mt-3">Comment trouver des clients ?</h3><p class="text-sm text-slate-600 mt-2 leading-relaxed">Tu veux apprendre à attirer des visiteurs et à transformer leur intérêt en commandes.</p></article>
-    </div>
   </section>
 
-  <!-- MÉCANISME / SOLUTION -->
-  <section class="bg-brand-50 px-4 py-16 sm:py-20">
-    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
-      <div class="reveal">
-        <p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">La solution : une méthode guidée</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">Ne pars plus dans tous les sens. <span class="text-gradient">Suis un processus.</span></h2>
-        <p class="text-slate-600 mt-5 leading-relaxed">La formation rassemble les étapes essentielles pour construire ton activité de vente de produits digitaux avec Chariow. Tu avances dans l'ordre : installation, produit, présentation, acquisition et optimisation.</p>
-        <a href="#programme" class="inline-flex mt-6 font-extrabold text-brand-700 hover:text-brand-900">Voir ce que tu vas apprendre <span class="ml-2">→</span></a>
-      </div>
-      <div class="reveal bg-white rounded-3xl border border-blue-100 p-6 sm:p-8 shadow-soft">
-        <div class="space-y-5">
-          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center">01</div><div><h3 class="font-extrabold">Installer les bases</h3><p class="text-sm text-slate-600 mt-1">Comprendre Chariow et configurer ta boutique.</p></div></div>
-          <div class="h-px bg-slate-100"></div>
-          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center">02</div><div><h3 class="font-extrabold">Construire ton offre</h3><p class="text-sm text-slate-600 mt-1">Identifier un produit, le présenter et préparer ta page de vente.</p></div></div>
-          <div class="h-px bg-slate-100"></div>
-          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center">03</div><div><h3 class="font-extrabold">Développer ta visibilité</h3><p class="text-sm text-slate-600 mt-1">Découvrir les leviers organiques et publicitaires.</p></div></div>
-          <div class="h-px bg-slate-100"></div>
-          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center">04</div><div><h3 class="font-extrabold">Améliorer tes résultats</h3><p class="text-sm text-slate-600 mt-1">Analyser tes actions et optimiser ton processus de vente.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- D — DÉSIR : PROGRAMME -->
-  <section id="programme" class="px-4 py-16 sm:py-20">
-    <div class="max-w-4xl mx-auto text-center reveal">
-      <p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">Le contenu de la formation</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">Tout ce qu'il te faut pour <span class="text-gradient">passer à l'action.</span></h2>
-      <p class="text-slate-600 mt-4">Un parcours pratique organisé autour de cinq grands blocs d'apprentissage.</p>
-    </div>
-    <div class="max-w-4xl mx-auto mt-10 space-y-4">
-      <article class="reveal flex gap-4 sm:gap-5 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm"><div class="w-12 h-12 shrink-0 rounded-xl bg-blue-100 text-brand-700 font-display font-extrabold text-lg flex items-center justify-center">01</div><div class="flex-1"><div class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Module 01</div><h3 class="font-display text-lg sm:text-xl font-extrabold mt-1">Créer et configurer ta boutique Chariow</h3><p class="text-sm text-slate-600 mt-2">Découvre la mise en place de ta boutique et les options de paiement Mobile Money disponibles.</p></div></article>
-      <article class="reveal flex gap-4 sm:gap-5 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm"><div class="w-12 h-12 shrink-0 rounded-xl bg-blue-100 text-brand-700 font-display font-extrabold text-lg flex items-center justify-center">02</div><div class="flex-1"><div class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Module 02</div><h3 class="font-display text-lg sm:text-xl font-extrabold mt-1">Choisir et préparer tes produits digitaux</h3><p class="text-sm text-slate-600 mt-2">Apprends à créer une offre et profite d'une bibliothèque de 100 produits prêts à exploiter, à vérifier et à adapter à ton marché.</p></div></article>
-      <article class="reveal flex gap-4 sm:gap-5 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm"><div class="w-12 h-12 shrink-0 rounded-xl bg-blue-100 text-brand-700 font-display font-extrabold text-lg flex items-center justify-center">03</div><div class="flex-1"><div class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Module 03</div><h3 class="font-display text-lg sm:text-xl font-extrabold mt-1">Créer une page de vente et organiser les relances</h3><p class="text-sm text-slate-600 mt-2">Structure les informations de ton produit pour aider le visiteur à comprendre l'offre et prendre sa décision.</p></div></article>
-      <article class="reveal flex gap-4 sm:gap-5 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm"><div class="w-12 h-12 shrink-0 rounded-xl bg-blue-100 text-brand-700 font-display font-extrabold text-lg flex items-center justify-center">04</div><div class="flex-1"><div class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Module 04</div><h3 class="font-display text-lg sm:text-xl font-extrabold mt-1">Attirer des prospects avec le contenu et les publicités</h3><p class="text-sm text-slate-600 mt-2">Découvre les bases de Facebook Ads, TikTok Ads et des méthodes de visibilité organique.</p></div></article>
-      <article class="reveal flex gap-4 sm:gap-5 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm"><div class="w-12 h-12 shrink-0 rounded-xl bg-blue-100 text-brand-700 font-display font-extrabold text-lg flex items-center justify-center">05</div><div class="flex-1"><div class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Module 05</div><h3 class="font-display text-lg sm:text-xl font-extrabold mt-1">Analyser, optimiser et développer tes ventes</h3><p class="text-sm text-slate-600 mt-2">Comprends les indicateurs utiles, améliore tes campagnes et découvre les bases du scaling.</p></div></article>
-    </div>
-  </section>
-
-  <!-- BONUS -->
-  <section class="bg-slate-950 text-white px-4 py-16 sm:py-20">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center reveal"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-blue-300">Inclus avec ton accès</p><h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3">4 bonus pour aller plus loin.</h2><p class="text-slate-300 mt-3">Des ressources complémentaires pour t'aider à appliquer les notions de la formation.</p></div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-        <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-5"><div class="text-2xl">📚</div><h3 class="font-extrabold mt-3">Bonus 1</h3><p class="text-sm text-blue-200 font-bold mt-1">100 produits digitaux</p><p class="text-xs text-slate-300 mt-2">Une sélection de produits prêts à examiner et personnaliser.</p></div>
-        <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-5"><div class="text-2xl">📱</div><h3 class="font-extrabold mt-3">Bonus 2</h3><p class="text-sm text-blue-200 font-bold mt-1">Méthode de vente organique</p><p class="text-xs text-slate-300 mt-2">Des pistes pour travailler ta visibilité sans dépendre uniquement des publicités.</p></div>
-        <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-5"><div class="text-2xl">🎯</div><h3 class="font-extrabold mt-3">Bonus 3</h3><p class="text-sm text-blue-200 font-bold mt-1">Formation TikTok Ads</p><p class="text-xs text-slate-300 mt-2">Des notions supplémentaires pour découvrir la publicité TikTok.</p></div>
-        <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-5"><div class="text-2xl">🤝</div><h3 class="font-extrabold mt-3">Bonus 4</h3><p class="text-sm text-blue-200 font-bold mt-1">Suivi WhatsApp</p><p class="text-xs text-slate-300 mt-2">Un espace d'accompagnement pour poser tes questions et avancer.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PREUVES -->
-  <section id="preuves" class="px-4 py-16 sm:py-20 bg-brand-50">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center reveal"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">Ils sont passés à l'action</p><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">Des exemples de résultats partagés.</h2><p class="text-sm text-slate-600 mt-3">Fais défiler les captures pour consulter les exemples présentés.</p></div>
-      <div class="proof-slider gap-4 mt-9 pb-4" id="proof-slider">
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/eleve-gislain.jpg" alt="Capture de résultats Chariow de Gislain" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">Gislain · 4 492 318 FCFA affichés</p></div>
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/eleve-mois.jpg" alt="Capture de résultats sur un mois" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">2 675 331 FCFA affichés sur un mois</p></div>
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/eleve-souleymane.jpg" alt="Capture de résultats de Souleymane" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">Souleymane · 480 629 FCFA affichés</p></div>
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/eleve-200k.jpg" alt="Capture de résultats d'un débutant" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">Débutant · 202 300 FCFA affichés</p></div>
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/ads-roas.jpg" alt="Capture de tableau de bord publicitaire" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">Exemple de données publicitaires</p></div>
-        <div class="proof-slide w-[78vw] sm:w-[270px] bg-white rounded-2xl p-2 shadow-soft"><img src="images/ads-campagnes.png" alt="Capture de campagnes publicitaires" class="w-full h-72 object-contain rounded-xl bg-slate-100"><p class="text-sm font-extrabold text-center py-3 text-slate-800">Exemple de suivi de campagne</p></div>
-      </div>
-      <p class="text-center text-xs text-slate-500 mt-3 max-w-3xl mx-auto">Ces captures sont des exemples de résultats communiqués. Elles ne constituent pas une promesse de revenus : les résultats dépendent notamment du produit, du marché, du travail fourni et des dépenses publicitaires éventuelles.</p>
-    </div>
-  </section>
-
-  <!-- FORMATEUR -->
-  <section class="px-4 py-16 sm:py-20">
-    <div class="max-w-4xl mx-auto reveal rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-soft grid sm:grid-cols-[190px_1fr] gap-7 items-center">
-      <div class="w-40 h-44 sm:w-full sm:h-52 mx-auto rounded-2xl overflow-hidden bg-brand-50 border border-blue-100"><img src="images/mr-deck.png" alt="Mr Deck Business" class="w-full h-full object-cover object-top"></div>
-      <div><p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">Ton formateur</p><h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 mt-2">Qui est Mr Deck ?</h2><p class="text-slate-600 mt-3 leading-relaxed">Mr Deck accompagne des personnes qui souhaitent développer une activité autour des produits digitaux, de Chariow et de l'acquisition en ligne.</p><ul class="mt-4 space-y-2 text-sm text-slate-700"><li>✓ Spécialisation en produits digitaux et boutiques Chariow</li><li>✓ Expérience en création de pages de vente et publicité digitale</li><li>✓ Accompagnement et suivi via WhatsApp selon les modalités de l'offre</li></ul></div>
-    </div>
-  </section>
-
-  <!-- A — ACTION / OFFRE -->
-  <section id="offre" class="px-4 py-16 sm:py-20 bg-brand-900 text-white">
-    <div class="max-w-3xl mx-auto text-center reveal">
-      <p class="text-xs font-extrabold tracking-[.2em] uppercase text-blue-200">Passe à l'étape suivante</p>
-      <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-3">Prêt à construire ton activité de produits digitaux ?</h2>
-      <p class="text-blue-100 mt-4 max-w-2xl mx-auto">Rejoins la formation, découvre les étapes et commence à mettre en place ton propre système de vente.</p>
-      <div class="mt-9 rounded-3xl bg-white text-slate-900 p-6 sm:p-9 shadow-2xl text-left">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
-          <div><p class="text-xs uppercase tracking-wider font-extrabold text-brand-600">Ton accès comprend</p><h3 class="font-display text-2xl font-extrabold mt-1">Formation Chariow complète</h3><p class="text-sm text-slate-500 mt-1">5 blocs de formation + 4 bonus</p></div>
-          <div class="text-right"><div class="text-xs text-slate-500">Prix unique</div><div class="font-display text-3xl sm:text-4xl font-extrabold text-brand-700">6 900</div><div class="text-xs font-bold text-slate-500">FCFA</div></div>
-        </div>
-        <ul class="grid sm:grid-cols-2 gap-3 py-6 text-sm text-slate-700">
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> Formation Chariow</li>
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> 100 produits digitaux</li>
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> Pages de vente & acquisition</li>
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> Bonus TikTok Ads</li>
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> Méthode de visibilité organique</li>
-          <li class="flex gap-2"><span class="text-brand-600 font-black">✓</span> Suivi WhatsApp annoncé dans l'offre</li>
-        </ul>
-        <div class="mb-5 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-4 text-center">
-          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-brand-700">Cette offre spéciale se termine dans</p>
-          <div class="mt-2 flex items-center justify-center gap-2 sm:gap-3">
-            <div class="min-w-[62px] rounded-xl bg-white border border-blue-100 py-2"><div id="offer-days" class="font-display text-2xl font-extrabold text-brand-800 tabular-nums">01</div><div class="text-[9px] font-bold uppercase text-slate-500">Jour</div></div>
-            <span class="font-extrabold text-brand-600">:</span>
-            <div class="min-w-[62px] rounded-xl bg-white border border-blue-100 py-2"><div id="offer-hours" class="font-display text-2xl font-extrabold text-brand-800 tabular-nums">00</div><div class="text-[9px] font-bold uppercase text-slate-500">Heures</div></div>
-            <span class="font-extrabold text-brand-600">:</span>
-            <div class="min-w-[62px] rounded-xl bg-white border border-blue-100 py-2"><div id="offer-minutes" class="font-display text-2xl font-extrabold text-brand-800 tabular-nums">00</div><div class="text-[9px] font-bold uppercase text-slate-500">Min</div></div>
-            <span class="font-extrabold text-brand-600">:</span>
-            <div class="min-w-[62px] rounded-xl bg-white border border-blue-100 py-2"><div id="offer-seconds" class="font-display text-2xl font-extrabold text-brand-800 tabular-nums">00</div><div class="text-[9px] font-bold uppercase text-slate-500">Sec</div></div>
-          </div>
-          <p id="offer-countdown-note" class="text-[11px] text-slate-500 mt-2">Le compte à rebours démarre lors de ta première visite et reste mémorisé sur cet appareil.</p>
-        </div>
-        <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener" class="btn-primary blue-gradient w-full flex items-center justify-center gap-3 rounded-xl px-6 py-4 text-white text-base sm:text-lg font-extrabold shadow-blue">JE VEUX ACCÉDER À LA FORMATION <span>→</span></a>
-        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-4 text-xs text-slate-500"><span>🔒 Paiement sécurisé via Chariow</span><span>📩 Accès après confirmation du paiement</span></div>
-      </div>
-      <p class="text-xs text-blue-200 mt-5">Le prix affiché est de 6 900 FCFA. Vérifie le récapitulatif sur la page de paiement avant de confirmer ta commande.</p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="px-4 py-16 sm:py-20">
-    <div class="max-w-3xl mx-auto">
-      <div class="text-center"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-brand-600">Besoin d'une précision ?</p><h2 class="font-display text-3xl font-extrabold text-slate-950 mt-3">Questions fréquentes</h2></div>
-      <div class="space-y-3 mt-8">
-        <div class="faq-item border border-slate-200 rounded-xl"><button class="faq-trigger w-full flex justify-between items-center gap-4 text-left p-5 font-bold text-slate-800"><span>Comment recevoir la formation après le paiement ?</span><span class="faq-icon text-2xl text-brand-600 transition-transform">+</span></button><div class="faq-body px-5"><p class="text-sm text-slate-600 pb-5">Après confirmation du paiement, suis les instructions de livraison indiquées sur Chariow et vérifie l'adresse e-mail utilisée lors de ta commande.</p></div></div>
-        <div class="faq-item border border-slate-200 rounded-xl"><button class="faq-trigger w-full flex justify-between items-center gap-4 text-left p-5 font-bold text-slate-800"><span>Est-ce adapté si je débute ?</span><span class="faq-icon text-2xl text-brand-600 transition-transform">+</span></button><div class="faq-body px-5"><p class="text-sm text-slate-600 pb-5">Le parcours présente les différentes étapes depuis la création de la boutique jusqu'à la promotion de ton offre. Tu devras appliquer les notions et avancer à ton rythme.</p></div></div>
-        <div class="faq-item border border-slate-200 rounded-xl"><button class="faq-trigger w-full flex justify-between items-center gap-4 text-left p-5 font-bold text-slate-800"><span>Dois-je obligatoirement payer de la publicité ?</span><span class="faq-icon text-2xl text-brand-600 transition-transform">+</span></button><div class="faq-body px-5"><p class="text-sm text-slate-600 pb-5">Non, la formation aborde aussi des pistes de visibilité organique. Les campagnes publicitaires sont une option qui peut nécessiter un budget séparé.</p></div></div>
-        <div class="faq-item border border-slate-200 rounded-xl"><button class="faq-trigger w-full flex justify-between items-center gap-4 text-left p-5 font-bold text-slate-800"><span>Est-ce que la formation garantit des ventes ?</span><span class="faq-icon text-2xl text-brand-600 transition-transform">+</span></button><div class="faq-body px-5"><p class="text-sm text-slate-600 pb-5">Non. La formation apporte une méthode et des ressources, mais aucun chiffre d'affaires n'est garanti. Les résultats dépendent de ton exécution, de ton offre, de ton marché et de nombreux autres facteurs.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="border-t border-slate-100 px-4 py-7 text-center text-xs text-slate-500">
-    <p>© <span id="year"></span> <strong class="text-slate-700">Mr Deck Business</strong> · Tous droits réservés.</p>
-    <p class="mt-2">Les résultats présentés sont des exemples et ne garantissent pas des résultats similaires.</p>
+  <!-- FOOTER -->
+  <footer class="py-6 px-4 text-center text-slate-500 text-xs">
+    <p>© <span id="year"></span> <strong class="text-slate-300">Mr Deck Business</strong> • Tous droits réservés</p>
   </footer>
 
-  <!-- CTA fixe : mène directement au paiement -->
-  <div class="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md px-3 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-      <div class="min-w-0"><p class="text-[10px] sm:text-xs text-slate-500 font-semibold">Fin de l’offre dans <span id="sticky-countdown" class="font-extrabold text-brand-700 tabular-nums">23:59:59</span></p><p class="font-display text-lg sm:text-xl font-extrabold text-slate-900">6 900 FCFA</p></div>
-      <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener" class="btn-primary blue-gradient rounded-xl px-5 sm:px-8 py-3.5 text-center text-xs sm:text-sm font-extrabold text-white shadow-blue">ACCÉDER AU PAIEMENT →</a>
+  <!-- BARRE FIXE EN BAS (COMPACTE & SHINE) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#03120B]/95 backdrop-blur-md border-t border-white/10 px-3.5 py-2.5">
+    <div class="max-w-xl mx-auto flex flex-col items-center gap-1.5">
+      <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-200">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        <span>6.900 FCFA <span class="line-through text-slate-400">299.000 F</span> · Fin dans <span id="timer-sticky" class="text-[#FCEE21] font-mono font-bold">14:59</span></span>
+      </div>
+      <a href="https://idaswlvv.mychariow.shop/prd_3o4cev6n/checkout" target="_blank" rel="noopener"
+         class="btn-chic w-full py-3.5 rounded-xl font-display font-extrabold text-sm sm:text-base uppercase tracking-wide flex items-center justify-center gap-2">
+        <span>PROFITER DE L'OFFRE — 6.900 FCFA</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM -->
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-black/92 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="self-end mb-2 bg-white/15 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold">✕</button>
+      <img id="lightbox-img" src="" alt="Preuve agrandie" class="max-h-[76vh] w-auto rounded-2xl border border-white/20 shadow-2xl" />
+      <p id="lightbox-caption" class="text-center text-white text-xs sm:text-sm font-medium mt-3 bg-[#041A12] px-4 py-2 rounded-xl border border-white/10"></p>
     </div>
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Compte à rebours de 24 h, mémorisé sur l'appareil du visiteur.
-    // Il ne repart pas à zéro lors d'un rechargement de la page.
+    // Chrono 15 min (Boîtes 4 cases + barre bas)
     (function () {
-      const STORAGE_KEY = 'mrdeck_offer_deadline_v1';
-      const DURATION_MS = 24 * 60 * 60 * 1000;
-      let deadline = Number(localStorage.getItem(STORAGE_KEY));
-
-      if (!Number.isFinite(deadline) || deadline <= 0) {
-        deadline = Date.now() + DURATION_MS;
-        localStorage.setItem(STORAGE_KEY, String(deadline));
+      const DURATION = 15 * 60;
+      let end = localStorage.getItem('mrdeck_v8_end');
+      const now = Math.floor(Date.now() / 1000);
+      if (!end || parseInt(end) <= now) {
+        end = now + DURATION;
+        localStorage.setItem('mrdeck_v8_end', end);
       }
-
-      const pad = value => String(value).padStart(2, '0');
-      const setText = (id, value) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = value;
-      };
-
-      function updateCountdown() {
-        const remaining = Math.max(0, deadline - Date.now());
-        const totalSeconds = Math.floor(remaining / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-        const compact = days > 0
-          ? `${days}j ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-          : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-
-        setText('top-countdown', compact);
-        setText('sticky-countdown', compact);
-        setText('offer-days', pad(days));
-        setText('offer-hours', pad(hours));
-        setText('offer-minutes', pad(minutes));
-        setText('offer-seconds', pad(seconds));
-
-        if (remaining <= 0) {
-          setText('top-countdown', '00:00:00');
-          setText('sticky-countdown', '00:00:00');
-          setText('offer-countdown-note', 'Le délai de cette offre est écoulé. Vérifie les conditions et le tarif actuellement proposés sur la page de paiement.');
-          document.querySelectorAll('#offre .btn-primary, .fixed.bottom-0 a').forEach(button => {
-            button.classList.remove('blue-gradient');
-            button.classList.add('bg-slate-600');
-            button.setAttribute('aria-label', 'Vérifier la disponibilité de l’offre sur Chariow');
-          });
-          clearInterval(timer);
+      function tick() {
+        const cur = Math.floor(Date.now() / 1000);
+        let diff = parseInt(end) - cur;
+        if (diff <= 0) {
+          end = cur + DURATION;
+          localStorage.setItem('mrdeck_v8_end', end);
+          diff = DURATION;
         }
+        const m = String(Math.floor(diff / 60)).padStart(2, '0');
+        const s = String(diff % 60).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = m;
+        document.getElementById('cd-secs').textContent = s;
+        document.getElementById('timer-sticky').textContent = `${m}:${s}`;
       }
-
-      updateCountdown();
-      const timer = setInterval(updateCountdown, 1000);
+      tick();
+      setInterval(tick, 1000);
     })();
 
-    document.querySelectorAll('.faq-trigger').forEach(button => {
-      button.addEventListener('click', () => {
-        const item = button.closest('.faq-item');
-        const wasOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-        if (!wasOpen) item.classList.add('open');
+    // Slider Pro + Dots actifs
+    const slider = document.getElementById('proof-slider');
+    const dots = document.querySelectorAll('#slider-dots .dot');
+
+    function slideProofs(dir) {
+      const cardWidth = slider.querySelector('.pro-slide').offsetWidth + 16;
+      slider.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+    }
+
+    slider.addEventListener('scroll', () => {
+      const cardWidth = slider.querySelector('.pro-slide').offsetWidth + 16;
+      const idx = Math.min(dots.length - 1, Math.max(0, Math.round(slider.scrollLeft / cardWidth)));
+      dots.forEach((d, i) => {
+        if (i === idx) {
+          d.classList.add('w-5', 'bg-[#FCEE21]');
+          d.classList.remove('w-1.5', 'bg-white/25');
+        } else {
+          d.classList.remove('w-5', 'bg-[#FCEE21]');
+          d.classList.add('w-1.5', 'bg-white/25');
+        }
       });
     });
-    const observer = new IntersectionObserver(entries => {
+
+    // FAQ
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Scroll Reveal chic
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
